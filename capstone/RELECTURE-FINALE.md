@@ -28,7 +28,7 @@ La reconstruction documentaire a été exécutée ; aucun modèle n’a été aj
 
 ## Limites conservées
 
-Le contrôle ne transforme pas la reconstruction depuis des sorties archivées en réestimation indépendante sur une machine vierge. Le commit historique manquant empêche toujours le test apparié officiel. Les périodes effectives différentes, les limites de validation interne, les holdouts antérieurs déjà vus et l’absence de drawdown/turnover publiés sont déclarés. Les coûts de calcul et la conformité réglementaire n’ont pas été mesurés ou certifiés. Aucune note universitaire n’est attribuée par cet audit.
+Mise à jour du 9 décembre 2026 : un rejeu in-sample 2005–2022 autorisé par Anas reproduit les six cartes du capstone et fournit drawdown, turnover et comparaison appariée (tableau 5). Le texte qui suit décrit l'état du 25 novembre. Le contrôle ne transforme pas la reconstruction depuis des sorties archivées en réestimation indépendante sur une machine vierge. Le commit historique manquant empêche toujours le test apparié officiel. Les périodes effectives différentes, les limites de validation interne, les holdouts antérieurs déjà vus et l’absence de drawdown/turnover publiés sont déclarés. Les coûts de calcul et la conformité réglementaire n’ont pas été mesurés ou certifiés. Aucune note universitaire n’est attribuée par cet audit.
 
 ## Remise
 

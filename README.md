@@ -60,7 +60,14 @@ The snapshots are archived inputs, not a fresh download. They are never parsed b
 
 **Verified here:** reconstructing the submitted tables, figures, Word and slides from the archived published outputs, and checking their provenance against the frozen source records. The full code and frozen inputs are supplied for inspection.
 
-**Not performed here:** an independent re-estimation of all forecasts or a fresh run of the financial experiments. The original runner locks completed cards and opens each holdout once. The missing historical reference commit `9a00fbb` also still prevents the official paired comparison. Do not delete the registry, alter lock checks, rewrite Git history or claim that those limitations have been repaired.
+**Post-hoc in-sample replay (Table 5):** `capstone/replay_in_sample.py` re-runs the base variant of each of the seven executed cards over 2005–2022 with the framework's own functions. It stops unless each capstone card reproduces its registry line (every recorded monthly return, to six decimals); all six do, and their Sharpe ratios and alphas equal Table 2. It then reports maximum drawdown, turnover and the framework's paired alpha comparison against the rule (`lab.compare.difference`). It never hands a strategy a session after 2022-12-31, writes nothing to `alpha-lab/` and changes no verdict. The rule TM-017-01 ran under an earlier lab version and its run commit `9a00fbb` is missing, so it is re-run under the current lab rather than authenticated. To repeat it (about 3.5 minutes on four cores):
+
+```sh
+pip install -r alpha-lab/requirements.txt
+python -B capstone/replay_in_sample.py
+```
+
+**Not performed:** re-estimating the forecast diagnostic or reopening any holdout. The original runner locks completed cards and opens each holdout once. Do not delete the registry, alter lock checks or rewrite Git history.
 
 `capstone/diagnostics/diagnostics.py` and the original lab remain research source, not part of the default build. Running them would be a new execution requiring separate authorisation. No script for re-downloading revised Yahoo prices is substituted for the frozen data vintage.
 
@@ -72,6 +79,7 @@ The snapshots are archived inputs, not a fresh download. They are never parsed b
 | Table 2 — strategy outcomes | Saved notebook cells 12, 14, 22 and 24; `build_capstone.py` |
 | Table 3 — costs, stability, DSR | Saved cells 12, 16, 18 and 20; `extract_costs.py` |
 | Table 4 — forecast evaluation | Frozen `forecast-metrics.csv` and `summary.json`; no metric re-estimation |
+| Table 5 — replay, drawdown, turnover, paired comparison | `replay_in_sample.py` → `replay-in-sample.csv`, `paired-comparison.csv` |
 | Figures 1, 5 and 6 | Saved notebook outputs; `build_capstone.py` |
 | Figures 2, 3 and 4 | Saved diagnostic CSVs; `render_saved_figures.py` |
 | Short defence | `build_defence.py` |

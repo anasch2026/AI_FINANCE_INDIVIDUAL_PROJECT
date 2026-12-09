@@ -1,0 +1,7 @@
+card,reference,start,end,years,alpha_pct_pa,reference_alpha_pct_pa,alpha_difference_pct_pa,standard_error_pct_pa,t,appraisal_ratio_difference,appraisal_ratio_difference_se,correlation_of_bets
+TM-017-06-elastic-net-trend,TM-017-01-time-series-momentum,2011-02-02,2022-12-31,11.9,-0.61,0.74,-1.35,1.32,-1.02,-0.40,0.39,0.11
+TM-017-07-random-forest-trend,TM-017-01-time-series-momentum,2011-02-02,2022-12-31,11.9,-2.07,0.74,-2.81,1.26,-2.23,-0.78,0.32,0.30
+TM-017-08-boosted-trend,TM-017-01-time-series-momentum,2011-02-02,2022-12-31,11.9,-1.90,0.74,-2.64,1.21,-2.17,-0.76,0.32,0.23
+MR-001-01-monthly-liquidity-reversal,TM-017-01-time-series-momentum,2006-02-02,2022-12-31,16.9,-1.09,1.56,-2.65,1.55,-1.71,-0.51,0.30,-0.32
+MR-001-02-stress-conditioned-reversal,TM-017-01-time-series-momentum,2008-05-02,2022-12-31,14.7,-1.37,1.32,-2.69,1.90,-1.41,-0.49,0.34,-0.46
+TM-017-10-volatility-weighted-trend,TM-017-01-time-series-momentum,2006-02-02,2022-12-31,16.9,2.16,1.56,0.60,0.52,1.15,0.16,0.11,0.91

@@ -13,20 +13,20 @@ DOCUMENT BUILD: preview_defence.py
 Saved four labelled slide-content previews; font-substitution scope documented.
 DOCUMENT BUILD: verify_submission.py
 {
-  "abstract_words": 215,
-  "body_words_excluding_abstract_tables_captions_references_annexes": 2306,
-  "body_with_references": 2410,
-  "spoken_words": 240,
+  "abstract_words": 242,
+  "body_words_excluding_abstract_tables_captions_references_annexes": 2529,
+  "body_with_references": 2633,
+  "spoken_words": 249,
   "assumed_delivery_words_per_minute": 140,
-  "estimated_minutes_at_assumed_rate": 1.71,
-  "manuscript_tables": 4,
+  "estimated_minutes_at_assumed_rate": 1.78,
+  "manuscript_tables": 5,
   "manuscript_figures": 6,
   "defence_slides": 4,
   "backup_slides": 15,
   "research_input_files_verified": 718,
-  "checks_passed": 784,
-  "experiments_rerun": false,
-  "new_financial_metrics_computed": false,
-  "scope": "Saved-output reconstruction and consistency audit; not fresh-environment re-estimation or a guaranteed grade."
+  "checks_passed": 800,
+  "experiments_rerun": "post-hoc in-sample replay of the seven executed cards (2005–2022, no holdout, no registry write) by capstone/replay_in_sample.py; verdicts unchanged",
+  "new_financial_metrics_computed": "maximum drawdown, turnover and paired alpha difference against the rule, from that replay (Table 5)",
+  "scope": "Document reconstruction from saved outputs plus a consistency audit of Table 5 against the replay outputs; not a guaranteed grade."
 }
-Saved-output reconstruction complete. No experiment or diagnostic estimator was rerun.
+Saved-output reconstruction complete. This command reran no experiment; Table 5 is read from the outputs of capstone/replay_in_sample.py.

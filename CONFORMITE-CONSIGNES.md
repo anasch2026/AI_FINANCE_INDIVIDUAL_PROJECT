@@ -14,14 +14,14 @@ Sources : instructions/AI_for_Finance_Capstone_Guidelines.pdf, sections 2 à 7 ;
 | Risques de mise en œuvre | Section 4 : surapprentissage, limites des données, charge de calcul et préparation réglementaire | Présent, sans prétendre avoir mesuré les coûts de calcul ou validé une conformité juridique |
 | Code documenté et dépendances | README, requirements, framework/tests complets et snapshots gelés | Fourni |
 | Reconstruction de tous les tableaux et figures | python -B reproduce.py ; verify_submission.py ; contrôle dans un second dossier | Exécutée et vérifiée depuis les sorties sauvegardées |
-| Réestimation indépendante des expériences | Code et données fournis, mais aucune expérience relancée à cette étape | Non effectuée et non présentée comme effectuée |
+| Réexécution des expériences | Rejeu in-sample 2005–2022 des sept cartes exécutées (replay_in_sample.py), autorisé par Anas le 9 décembre 2026 | Les six cartes du capstone reproduisent leurs lignes de registre à six décimales ; aucun holdout rouvert, aucun verdict changé |
 | Présentation de deux minutes maximum | 4 diapositives, 240 mots ; estimation à débit explicite | Support prêt ; débit réel à chronométrer par Anas |
 | Déclaration IA et travail antérieur | Annexe A, licence MIT et attribution Sami Andaloussi | Conservés |
 | Responsabilité individuelle | defence-qa.md et texte oral | À maîtriser personnellement par Anas |
 
 ## Limites à conserver
 
-Les exemples de drawdown et turnover figurent dans le critère de validation financière, mais aucun de ces deux indicateurs n'est publié dans les rapports fournis. Ils ne sont ni inventés ni assimilés au coût annuel. Les métriques disponibles et cette limite sont exposées. Les comparaisons de performance entre fenêtres différentes restent descriptives. L'absence du commit historique 9a00fbb empêche toujours la comparaison appariée officielle. Les holdouts antérieurs déjà vus et les cartes retirées/non exécutées restent déclarés.
+Le drawdown maximal et le turnover, absents des rapports archivés, proviennent du rejeu in-sample (tableau 5 du manuscrit). La comparaison appariée avec la règle utilise la mesure du framework (lab.compare.difference) sur les fenêtres communes ; la règle, dont le commit 9a00fbb manque, est rejouée sous le lab actuel. Ces ajouts sont post-hoc et descriptifs. Les holdouts antérieurs déjà vus et les cartes retirées/non exécutées restent déclarés.
 
 ## Rendu visuel
 

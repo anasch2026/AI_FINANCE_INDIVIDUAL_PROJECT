@@ -24,7 +24,7 @@ def main():
     for command in commands:
         print('DOCUMENT BUILD:',command,flush=True)
         subprocess.run([sys.executable,'-B',str(ROOT/command)],cwd=ROOT,env=env,check=True)
-    print('Saved-output reconstruction complete. No experiment or diagnostic estimator was rerun.',flush=True)
+    print('Saved-output reconstruction complete. This command reran no experiment; Table 5 is read from the outputs of capstone/replay_in_sample.py.',flush=True)
 
 
 if __name__=='__main__':main()

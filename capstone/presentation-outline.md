@@ -30,7 +30,7 @@ Sources: ML card.yaml and strategy.py files; report.ipynb cell 4; diagnostics/su
 
 Speaker notes:
 
-The battery tests hygiene, economics, significance, multiple testing, stability, robustness and holdout. The first failure determines rejection. Elastic Net fails evidence sufficiency; the ensembles and reversal cards fail economics. The plain rule and the repaired volatility-weighted rule first fail significance. The repaired rule also passes robustness, which is a favourable recorded result but not full validation. Different historical threshold versions and the missing paired comparison limit interpretation. Forecast-only OLS, logistic and MLP do not receive gate verdicts.
+The battery tests hygiene, economics, significance, multiple testing, stability, robustness and holdout. The first failure determines rejection. Elastic Net fails evidence sufficiency; the ensembles and reversal cards fail economics. The plain rule and the repaired volatility-weighted rule first fail significance. The repaired rule also passes robustness, which is a favourable recorded result but not full validation. Different historical threshold versions limit interpretation; a post-hoc paired comparison is in manuscript Table 5. Forecast-only OLS, logistic and MLP do not receive gate verdicts.
 
 Sources: figures/01-gates.png; all report.ipynb files, cell 24; battery.py.
 
@@ -121,6 +121,6 @@ Sources: figures/04-holdout.png; report.ipynb cell 22; battery.py, decide_holdou
 
 Speaker notes:
 
-The original ML cards fail validation, and the fixed six-model diagnostic provides weak forecast evidence without adding trading trials. Both reversal cards fail economics. The repaired volatility-weighted rule passes economics and robustness but fails significance and multiple testing. Its positive result on individual criteria remains visible alongside rejection. Four follow-up specifications contain three financial trials and one skipped preflight. Earlier holdouts were seen; paired comparison remains unavailable and effective windows differ. I retain every result, display logistic R squared as n/a and do not use importance to tune another model.
+The original ML cards fail validation, and the fixed six-model diagnostic provides weak forecast evidence without adding trading trials. Both reversal cards fail economics. The repaired volatility-weighted rule passes economics and robustness but fails significance and multiple testing. Its positive result on individual criteria remains visible alongside rejection. Four follow-up specifications contain three financial trials and one skipped preflight. Earlier holdouts were seen; effective windows differ, and the post-hoc paired comparison shows the tree models losing alpha to the rule. I retain every result, display logistic R squared as n/a and do not use importance to tune another model.
 
 Sources: manuscript.md; results-notes.md; STOPPED.md; full local experiment record.

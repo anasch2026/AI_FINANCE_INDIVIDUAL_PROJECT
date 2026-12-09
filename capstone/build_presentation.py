@@ -153,7 +153,7 @@ bullets(s,['Seven funds; eight lagged price features.',
 
 s=slide('The first failed gate defines the verdict',
         'figures/01-gates.png; all report.ipynb files, cell 24; battery.py.',
-        'The battery tests hygiene, economics, significance, multiple testing, stability, robustness and holdout. The first failure determines rejection. Elastic Net fails evidence sufficiency; the ensembles and reversal cards fail economics. The plain rule and the repaired volatility-weighted rule first fail significance. The repaired rule also passes robustness, which is a favourable recorded result but not full validation. Different historical threshold versions and the missing paired comparison limit interpretation. Forecast-only OLS, logistic and MLP do not receive gate verdicts.')
+        'The battery tests hygiene, economics, significance, multiple testing, stability, robustness and holdout. The first failure determines rejection. Elastic Net fails evidence sufficiency; the ensembles and reversal cards fail economics. The plain rule and the repaired volatility-weighted rule first fail significance. The repaired rule also passes robustness, which is a favourable recorded result but not full validation. Different historical threshold versions limit interpretation; a post-hoc paired comparison is in manuscript Table 5. Forecast-only OLS, logistic and MLP do not receive gate verdicts.')
 chart(s,Path('figures/01-gates.png'))
 
 s=slide('The original ML cards do not establish economic edge',
@@ -241,7 +241,7 @@ chart(s,Path('figures/04-holdout.png'))
 
 s=slide('The contribution is a transparent negative research cycle',
         'manuscript.md; results-notes.md; STOPPED.md; full local experiment record.',
-        'The original ML cards fail validation, and the fixed six-model diagnostic provides weak forecast evidence without adding trading trials. Both reversal cards fail economics. The repaired volatility-weighted rule passes economics and robustness but fails significance and multiple testing. Its positive result on individual criteria remains visible alongside rejection. Four follow-up specifications contain three financial trials and one skipped preflight. Earlier holdouts were seen; paired comparison remains unavailable and effective windows differ. I retain every result, display logistic R squared as n/a and do not use importance to tune another model.')
+        'The original ML cards fail validation, and the fixed six-model diagnostic provides weak forecast evidence without adding trading trials. Both reversal cards fail economics. The repaired volatility-weighted rule passes economics and robustness but fails significance and multiple testing. Its positive result on individual criteria remains visible alongside rejection. Four follow-up specifications contain three financial trials and one skipped preflight. Earlier holdouts were seen; effective windows differ, and the post-hoc paired comparison shows the tree models losing alpha to the rule. I retain every result, display logistic R squared as n/a and do not use importance to tune another model.')
 bullets(s,['Weak forecast evidence across six fixed learners; no new ML strategy.',
            'TM-017-10 clears economics and robustness, but fails gates 3 and 4.',
            'Four follow-ups: three financial trials; 09 remains skipped.',

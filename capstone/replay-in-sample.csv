@@ -1,0 +1,8 @@
+card,first_session,last_session,months_compared,max_abs_monthly_gap,reproduces_registry,net_sharpe,benchmark_sharpe,alpha_pct_pa,max_drawdown_pct,benchmark_max_drawdown_pct,turnover_pct_pa,avg_invested_pct
+TM-017-01-time-series-momentum,2006-02-02,2022-12-30,203,4.9e-04,no,0.50,0.41,1.56,-11.15,-33.45,150,63
+TM-017-06-elastic-net-trend,2011-02-02,2022-12-30,143,4.9e-07,yes,0.30,0.39,-0.61,-18.99,-18.99,78,97
+TM-017-07-random-forest-trend,2011-02-02,2022-12-30,143,4.9e-07,yes,0.08,0.39,-2.07,-15.10,-18.99,266,76
+TM-017-08-boosted-trend,2011-02-02,2022-12-30,143,5.0e-07,yes,0.09,0.39,-1.90,-16.46,-18.99,374,71
+MR-001-01-monthly-liquidity-reversal,2005-03-02,2022-12-30,214,5.0e-07,yes,0.24,0.45,-1.07,-27.58,-33.45,603,45
+MR-001-02-stress-conditioned-reversal,2008-05-02,2022-12-30,176,5.0e-07,yes,0.08,0.34,-1.37,-27.53,-33.45,326,23
+TM-017-10-volatility-weighted-trend,2006-02-02,2022-12-30,203,5.0e-07,yes,0.61,0.41,2.16,-9.68,-33.45,182,64

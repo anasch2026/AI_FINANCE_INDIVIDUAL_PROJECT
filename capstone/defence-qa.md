@@ -54,7 +54,7 @@ Its first failure is economic edge: in-sample Sharpe 0.24 and annual alpha -1.07
 
 ## 14. What are your most important limitations?
 
-The official paired comparison cannot authenticate missing reference commit 9a00fbb, and effective windows differ. The universe is small and correlated. Elastic Net scales before inner CV and may split a month across folds; it also raises convergence warnings. Cards 03–05 were retired unrun after a locking error, not hidden financial failures. Prior holdout exposure further limits the follow-up.
+The framework's official comparison cannot authenticate the rule's missing commit 9a00fbb, so my paired comparison re-runs the rule under the current lab and is post-hoc and descriptive; effective windows differ. The universe is small and correlated. Elastic Net scales before inner CV and may split a month across folds; it also raises convergence warnings. Cards 03–05 were retired unrun after a locking error, not hidden financial failures. Prior holdout exposure further limits the follow-up.
 
 ## 15. How did you use AI, and what are you responsible for?
 
@@ -88,9 +88,9 @@ It is a model-based significance measure for benchmark-hedged returns against an
 
 Each placebo shifts the strategy's own weight history in time by a different offset, wrapping around the sample, so it keeps the same pattern of holdings but loses the timing. If the timing has value, the real strategy should beat at least 90% of 1,000 such placebos. TM-017-10 beats 89.80%, so roughly one placebo in ten does as well as the real timing; the plain rule beats 81.70%.
 
-## 23. Why do you report no maximum drawdown or turnover?
+## 23. Where do drawdown, turnover and the paired comparison come from?
 
-The lab's saved reports do not publish them, and I did not compute new performance statistics outside the official runs. Annual cost drag describes the cost burden; it is not a published turnover measurement. I state this limitation in Section 4 rather than adding unlocked calculations after seeing the results.
+The lab's saved reports do not publish them, so after all verdicts I replayed each card in-sample, 2005–2022, with the framework's own code. The replay first had to reproduce every recorded monthly return to six decimals: all six capstone cards do. Against the rule on common windows, Random Forest and Gradient Boosting lose 2.81 and 2.64 points of alpha a year (t -2.23 and -2.17); TM-017-10 gains 0.60 points with t 1.15, not significant, but its worst drawdown is -9.68% against -33.45% for passive holding. These are post-hoc and descriptive: no holdout was reopened and no verdict changed.
 
 ## 24. What would you need before deploying any of these strategies?
 

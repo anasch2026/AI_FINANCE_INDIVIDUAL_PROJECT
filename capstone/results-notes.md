@@ -147,6 +147,10 @@ improves error; training impurity importance is a different quantity. The new
 settings and evaluation protocol were committed before the diagnostic ran.
 
 
+## Post-hoc in-sample replay (manuscript Table 5)
+
+replay_in_sample.py re-runs the base variant of the seven executed cards over 2005–2022 with the lab's own functions and the pinned environment, loading the market with the lab's in-sample end so that no holdout session is handed to a strategy. It writes nothing to alpha-lab/ and changes no verdict. Each capstone card must reproduce its registry line to six decimals (all six do); the rule TM-017-01, recorded under an earlier lab version with a missing run commit, is re-run under the current lab and reported with its gap. Outputs: replay-in-sample.csv (drawdown, turnover, reproduction) and paired-comparison.csv (lab.compare.difference against the rule over common sessions). Table 5 is checked cell by cell against both files by verify_submission.py.
+
 ## Final local reconstruction and interpretation corrections
 
 The final manuscript uses the official five-section structure and word limit. Trading-cost drag is not reported as turnover. Cross-window comparisons are descriptive; the same sizing rule does not establish a causal model effect. Regulatory readiness and runtime costs remain unassessed rather than asserted. The original reference entries and all numerical research outputs are unchanged.

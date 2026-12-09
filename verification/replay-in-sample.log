@@ -1,0 +1,15 @@
+# capstone/replay_in_sample.py — run 2026-12-09, Python 3.14.6, clean environment from alpha-lab/requirements.txt, 4 cores
+TM-017-01-time-series-momentum: 203 recorded months, max gap 4.9e-04, reproduces registry: no
+TM-017-06-elastic-net-trend: 143 recorded months, max gap 4.9e-07, reproduces registry: yes
+TM-017-07-random-forest-trend: 143 recorded months, max gap 4.9e-07, reproduces registry: yes
+TM-017-08-boosted-trend: 143 recorded months, max gap 5.0e-07, reproduces registry: yes
+MR-001-01-monthly-liquidity-reversal: 214 recorded months, max gap 5.0e-07, reproduces registry: yes
+MR-001-02-stress-conditioned-reversal: 176 recorded months, max gap 5.0e-07, reproduces registry: yes
+TM-017-10-volatility-weighted-trend: 203 recorded months, max gap 5.0e-07, reproduces registry: yes
+TM-017-06-elastic-net-trend vs rule: alpha difference -1.35%/yr, t -1.02
+TM-017-07-random-forest-trend vs rule: alpha difference -2.81%/yr, t -2.23
+TM-017-08-boosted-trend vs rule: alpha difference -2.64%/yr, t -2.17
+MR-001-01-monthly-liquidity-reversal vs rule: alpha difference -2.65%/yr, t -1.71
+MR-001-02-stress-conditioned-reversal vs rule: alpha difference -2.69%/yr, t -1.41
+TM-017-10-volatility-weighted-trend vs rule: alpha difference 0.60%/yr, t 1.15
+Wrote capstone/replay-in-sample.csv and capstone/paired-comparison.csv; registry and cards untouched.

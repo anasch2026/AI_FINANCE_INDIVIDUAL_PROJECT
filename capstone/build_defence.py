@@ -29,6 +29,17 @@ NAVY, BLUE, INK, GRAY, PALE, TEAL = "24364B", "627D8C", "25313C", "65727D", "EEF
 results = {r["model"]: r for r in csv.DictReader((OUT / "results.csv").open())
            if r["trial_status"] == "recorded"}
 costs = {r["model"]: r for r in csv.DictReader((OUT / "costs-robustness.csv").open())}
+paired = {r["card"]: r for r in csv.DictReader((OUT / "paired-comparison.csv").open())}
+PAIRED_CARD = {"Elastic Net": "TM-017-06-elastic-net-trend", "Random Forest": "TM-017-07-random-forest-trend",
+               "Gradient Boosting": "TM-017-08-boosted-trend", "Volatility-weighted trend": "TM-017-10-volatility-weighted-trend"}
+
+
+def versus_rule(name):
+    """Post-hoc paired alpha difference against the rule (replay_in_sample.py), with its t statistic."""
+    if name not in PAIRED_CARD:
+        return "—"
+    r = paired[PAIRED_CARD[name]]
+    return f"{r['alpha_difference_pct_pa']} (t {r['t']})"
 forecasts = {m["model"]: m for m in
              json.loads((OUT / "diagnostics/summary.json").read_text())["overall"]}
 rule, en, rf, gb = (results[k] for k in ("Plain rule", "Elastic Net", "Random Forest", "Gradient Boosting"))
@@ -145,18 +156,19 @@ text(s, "Timing controls: lagged features · labels used only once known · diag
      0.7, 5.8, 12.0, 0.6, size=16, fill=GRAY)
 
 # Slide 3 — results.
-s = slide("No ML strategy survives; costs are not the reason",
+s = slide("No ML strategy survives; the tree models lose to the rule",
           f"All three ML strategies fail. Their Sharpe ratios are {en['sharpe']}, {rf['sharpe']} and "
-          f"{gb['sharpe']}, with negative alphas, on their reported windows. Costs are not the reason: "
-          "the gross Sharpe ratios are already too low. These cross-window comparisons are descriptive. Forecasts are worse than predicting zero for "
-          "every return model. Elastic Net mostly collapses to a single average forecast, so it produces few distinct target changes.",
-          "Sources: results.csv; costs-robustness.csv; diagnostics/summary.json. Unequal effective windows; comparison is descriptive.")
+          f"{gb['sharpe']}, with negative alphas. Costs are not the reason: "
+          "the gross Sharpe ratios are already too low. Against the rule on the same 2011 to 2022 window, the two tree models lose "
+          "about 2.7 points of alpha a year, with t near minus 2.2. Forecasts are worse than predicting zero for "
+          "every return model. Elastic Net mostly collapses to one average forecast.",
+          "Sources: results.csv; costs-robustness.csv; diagnostics/summary.json; paired-comparison.csv (post-hoc in-sample replay, manuscript Table 5).")
 rows = [[name, results[name]["sharpe"], costs[name]["gross_sharpe"], results[name]["alpha_pct_pa"],
-         results[name]["first_failed_gate"]]
+         versus_rule(name), results[name]["first_failed_gate"]]
         for name in ("Plain rule", "Elastic Net", "Random Forest", "Gradient Boosting")]
-t = table(s, ["Strategy", "Net Sharpe", "Gross Sharpe", "Alpha (%/yr)", "First failed gate"],
+t = table(s, ["Strategy", "Net Sharpe", "Gross Sharpe", "Alpha (%/yr)", "Alpha vs rule (%/yr)", "First failed gate"],
           rows, 0.7, 1.6, 11.9, 2.9, size=20)
-for j, width in enumerate((3.3, 2.0, 2.2, 2.2, 2.2)):
+for j, width in enumerate((2.75, 1.55, 1.65, 1.75, 2.45, 1.75)):
     t.columns[j].width = Inches(width)
 t.rows[0].height = Inches(0.80)
 for row in list(t.rows)[1:]:
@@ -173,19 +185,20 @@ text(s, "Elastic Net: all slopes zero in 76.92% of refits → 17 clustered decis
 
 # Slide 4 — best follow-up and conclusion.
 s = slide("Best follow-up still fails: do not deploy",
-          f"My best economic follow-up weights trend positions by inverse volatility. Its Sharpe is "
+          f"My best follow-up weights trend positions by inverse volatility. Its Sharpe is "
           f"{best['sharpe']} and its alpha {best['alpha_pct_pa']} percent, but it beats only "
           f"{best['placebo_beaten_pct']} percent of placebos and its deflated Sharpe is "
           f"{costs['Volatility-weighted trend']['dsr']}, far below 0.90, so it is not a near-pass. "
           "This follow-up is exploratory: earlier holdouts were already seen. The lesson: a good backtest is not a validated strategy. I would not deploy any of them.",
-          "Sources: results.csv and costs-robustness.csv (TM-017-10 report); manuscript Tables 1–3 and Section 4.")
+          "Sources: results.csv and costs-robustness.csv (TM-017-10 report); paired-comparison.csv; manuscript Tables 1–3, 5 and Section 4.")
 cv = costs['Volatility-weighted trend']
 t = table(s, ["Gate", "Requirement", "TM-017-10", "Result"], [
     ["2 Economic edge", "Net edge and doubled-cost resilience", f"{best['sharpe']} vs {best['benchmark_sharpe']}", "Pass"],
     ["3 Significance", "≥ 90% of placebos beaten", f"{best['placebo_beaten_pct']}%", "Fail"],
     ["4 Multiple testing", "Deflated Sharpe ≥ 0.90", cv['dsr'], "Fail"],
-    ["6 Robustness", "Includes: one asset ≤ 30% of profit", f"{cv['largest_profit_asset']} {cv['largest_profit_share_pct']}%", "Pass"]],
-    0.7, 1.55, 11.9, 3.0, size=19)
+    ["6 Robustness", "Includes: one asset ≤ 30% of profit", f"{cv['largest_profit_asset']} {cv['largest_profit_share_pct']}%", "Pass"],
+    ["Paired vs rule (post-hoc)", "Alpha gain distinct from zero", versus_rule("Volatility-weighted trend"), "No"]],
+    0.7, 1.45, 11.9, 3.3, size=18)
 for j, width in enumerate((3.0, 4.6, 2.5, 1.8)):
     t.columns[j].width = Inches(width)
 text(s, "Risks: 88 trials · holdout seen before follow-ups · 7 correlated funds · governance unassessed",
