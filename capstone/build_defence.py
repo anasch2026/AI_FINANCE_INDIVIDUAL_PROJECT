@@ -178,8 +178,8 @@ for cell in t.rows[0].cells:
         paragraph.font.size = Pt(18)
         paragraph.space_after = Pt(0)
         paragraph.line_spacing = 1.0
-text(s, f"All five return models: R² vs zero = {min(r2):.2f}% to {max(r2):.2f}%",
-     0.7, 4.85, 12.0, 0.6, size=21, fill=NAVY, bold=True)
+text(s, f"All five return models: R² vs zero = {min(r2):.2f}% to {max(r2):.2f}%, still negative after nested tuning",
+     0.7, 4.85, 12.0, 0.6, size=19, fill=NAVY, bold=True)
 text(s, "Elastic Net: all slopes zero in 76.92% of refits → 17 clustered decisions",
      0.7, 5.55, 12.0, 0.6, size=21)
 

@@ -1,0 +1,7 @@
+# capstone/tune_hyperparameters.py — run 2026-12-09, Python 3.14.6, clean environment from alpha-lab/requirements.txt, 4 cores
+Random Forest: fixed settings reproduce the published R² -6.23%
+Random Forest: tuned R² -5.41% (fixed -6.23%); most chosen {'max_depth': 2, 'max_features': 0.33, 'min_samples_leaf': 50} in 50 of 143 refits
+Gradient Boosting: fixed settings reproduce the published R² -13.08%
+Gradient Boosting: tuned R² -5.44% (fixed -13.08%); most chosen {'learning_rate': 0.01, 'max_depth': 1, 'n_estimators': 50} in 110 of 143 refits
+Wrote tuned-forecast-metrics.csv and tuned-hyperparameters.csv; no position, return or registry line.
+exit 0, wall 578 s

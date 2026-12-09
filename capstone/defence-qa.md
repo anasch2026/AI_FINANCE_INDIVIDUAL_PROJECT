@@ -96,4 +96,8 @@ The lab's saved reports do not publish them, so after all verdicts I replayed ea
 
 A strategy that passes all seven gates first, then untouched data such as live paper trading, because the 2023–2025 holdout has already been seen. Production would require a jurisdiction- and activity-specific compliance assessment, documented model governance, independent validation and order controls; I have not established regulatory readiness. Monitoring would have to detect failures such as Elastic Net collapsing to a constant forecast.
 
+## 25. Did you tune the hyperparameters?
+
+The portfolio cards used fixed, regularised settings, because tuning on backtest returns would add trials. After the verdicts I ran a forecast-only nested tuning: inside each 60-month window, a three-fold time-series grid search chose Random Forest and Gradient Boosting settings before forecasting the next month. The pipeline first reproduced the published R². Tuning improves R² from -6.23% to -5.41% and from -13.08% to -5.44%, but it stays negative, and the validation picks the most constrained models, for Gradient Boosting 50 depth-one trees at learning rate 0.01 in 110 of 143 refits. The data push the models toward a constant forecast: there is no stable signal to tune.
+
 Sources: original and new report.ipynb files identified in results.csv; diagnostic tables and summary.json; unchanged strategy.py files for implementation details; new card.yaml and reasoning.md; capstone/results-notes.md for the full mapping and STOPPED.md for the comparison refusal. No additional performance test is introduced in these answers.

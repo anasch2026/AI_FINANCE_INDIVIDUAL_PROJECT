@@ -1,0 +1,5 @@
+model,setting,observations,r2_zero_pct,rank_ic,rank_ic_t_hac3,valid_ic_months,sign_hit_pct
+Random Forest,fixed (published),994,-6.23,-0.04,-1.13,142,48.29
+Random Forest,tuned (nested time-series CV),994,-5.41,-0.07,-1.70,142,49.20
+Gradient Boosting,fixed (published),994,-13.08,-0.05,-1.23,142,46.38
+Gradient Boosting,tuned (nested time-series CV),994,-5.44,-0.00,-0.06,138,49.80

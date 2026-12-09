@@ -89,7 +89,7 @@ def main():
     check(body_words+len(refs.split())<=3000,'Within 3000 words also when references are counted')
     for heading in ['## Abstract','## 1 Introduction and Business Problem','## 2 Data and Methodology','## 3 Empirical Results','## 4 Conclusion and Implementation Risks']:
         check(heading in text,'Required section: '+heading)
-    mt=tables(text); check(len(mt)==5,'Five manuscript tables')
+    mt=tables(text); check(len(mt)==6,'Six manuscript tables')
     results=list(csv.DictReader((OUT/'results.csv').open()))
     recorded=[r for r in results if r['trial_status']=='recorded']
     check(len(recorded)==7 and len(results)==11,'Seven recorded strategies and four unrun identifiers retained')
@@ -127,6 +127,13 @@ def main():
         expected=[('Yes' if rp['reproduces_registry']=='yes' else 'No*'),rp['max_drawdown_pct'],rp['benchmark_max_drawdown_pct'],rp['turnover_pct_pa']]+([pr['alpha_difference_pct_pa'],pr['standard_error_pct_pa'],pr['t']] if pr else ['—','—','—'])
         check(row[1:]==expected,'Manuscript Table 5: '+ident)
     check(sum(r['reproduces_registry']=='yes' for r in replay.values())==6,'All six capstone cards reproduce their registry lines')
+    tuned=list(csv.DictReader((OUT/'diagnostics/tuned-forecast-metrics.csv').open()))
+    check(len(tuned)==4 and len(mt[5])==5,'Table 6 has four tuning rows')
+    for r,row in zip(tuned,mt[5][1:]):
+        label='Fixed (published)' if r['setting'].startswith('fixed') else 'Tuned'
+        check(row==[r['model'],label,r['r2_zero_pct'],r['rank_ic'],r['rank_ic_t_hac3'],r['sign_hit_pct']],'Manuscript Table 6: '+r['model']+' '+label)
+        if label.startswith('Fixed'):
+            check([r['r2_zero_pct'],r['rank_ic'],r['rank_ic_t_hac3'],r['sign_hit_pct']]==[overall[r['model']][k] for k in ('r2_zero_pct','rank_ic','rank_ic_t_hac3','sign_hit_pct')],'Tuning pipeline reproduces Table 4: '+r['model'])
     figures=re.findall(r'!\[([^\]]+)\]\(([^)]+)\)',text)
     check(len(figures)==6 and all((OUT/p).is_file() for _,p in figures),'Six manuscript figures present')
     for filename in ['manuscript.docx','presentation.pptx','presentation-backup.pptx']:
@@ -134,7 +141,7 @@ def main():
     from docx import Document
     from pptx import Presentation
     doc=Document(OUT/'manuscript.docx')
-    check(len(doc.tables)==5 and len(doc.inline_shapes)==6,'Word contains five tables and six figures')
+    check(len(doc.tables)==6 and len(doc.inline_shapes)==6,'Word contains six tables and six figures')
     check([[[c.text for c in r.cells] for r in t.rows] for t in doc.tables]==mt,'Word tables exactly match manuscript')
     check([p.text for p in doc.paragraphs if p.text.strip()]==manuscript_paragraphs(text),'All Word prose and captions exactly match manuscript')
     embedded=[hashlib.sha256(doc.part.related_parts[sh._inline.graphic.graphicData.pic.blipFill.blip.embed].blob).hexdigest() for sh in doc.inline_shapes]
@@ -153,7 +160,7 @@ def main():
     check([[c.text for c in row.cells] for row in list(slide_table.rows)[1:]]==expected,'Main defence financial table matches archived results')
     check(all('R² is not defined for a binary target' not in s.notes_slide.notes_text_frame.text for s in backup.slides),'Backup notes distinguish return forecasts from classification probabilities')
     check(all(sh.left>=0 and sh.top>=0 and sh.left+sh.width<=prs.slide_width+3 and sh.top+sh.height<=prs.slide_height+3 for s in prs.slides for sh in s.shapes),'Defence elements within slide bounds')
-    report={'abstract_words':len(abstract.split()),'body_words_excluding_abstract_tables_captions_references_annexes':body_words,'body_with_references':body_words+len(refs.split()),'spoken_words':spoken,'assumed_delivery_words_per_minute':140,'estimated_minutes_at_assumed_rate':round(spoken/140,2),'manuscript_tables':5,'manuscript_figures':6,'defence_slides':4,'backup_slides':15,'research_input_files_verified':len(manifest['files']),'checks_passed':len(checks),'experiments_rerun':'post-hoc in-sample replay of the seven executed cards (2005–2022, no holdout, no registry write) by capstone/replay_in_sample.py; verdicts unchanged','new_financial_metrics_computed':'maximum drawdown, turnover and paired alpha difference against the rule, from that replay (Table 5)','scope':'Document reconstruction from saved outputs plus a consistency audit of Table 5 against the replay outputs; not a guaranteed grade.','checks':checks}
+    report={'abstract_words':len(abstract.split()),'body_words_excluding_abstract_tables_captions_references_annexes':body_words,'body_with_references':body_words+len(refs.split()),'spoken_words':spoken,'assumed_delivery_words_per_minute':140,'estimated_minutes_at_assumed_rate':round(spoken/140,2),'manuscript_tables':6,'manuscript_figures':6,'defence_slides':4,'backup_slides':15,'research_input_files_verified':len(manifest['files']),'checks_passed':len(checks),'experiments_rerun':'post-hoc in-sample replay of the seven executed cards (2005–2022, no holdout, no registry write) by capstone/replay_in_sample.py; verdicts unchanged','new_financial_metrics_computed':'maximum drawdown, turnover and paired alpha difference against the rule, from that replay (Table 5); forecast-only nested tuning of the tree ensembles (Table 6, capstone/tune_hyperparameters.py)','scope':'Document reconstruction from saved outputs plus a consistency audit of Table 5 against the replay outputs; not a guaranteed grade.','checks':checks}
     (OUT/'verification-report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k!='checks'},ensure_ascii=False,indent=2))
 

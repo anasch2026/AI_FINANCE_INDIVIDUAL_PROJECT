@@ -151,6 +151,10 @@ settings and evaluation protocol were committed before the diagnostic ran.
 
 replay_in_sample.py re-runs the base variant of the seven executed cards over 2005–2022 with the lab's own functions and the pinned environment, loading the market with the lab's in-sample end so that no holdout session is handed to a strategy. It writes nothing to alpha-lab/ and changes no verdict. Each capstone card must reproduce its registry line to six decimals (all six do); the rule TM-017-01, recorded under an earlier lab version with a missing run commit, is re-run under the current lab and reported with its gap. Outputs: replay-in-sample.csv (drawdown, turnover, reproduction) and paired-comparison.csv (lab.compare.difference against the rule over common sessions). Table 5 is checked cell by cell against both files by verify_submission.py.
 
+## Post-hoc nested hyperparameter tuning (manuscript Table 6)
+
+tune_hyperparameters.py re-estimates the Random Forest and Gradient Boosting forecasts on the diagnostic's truncated pre-2023 market, choosing hyperparameters inside each 60-month window by a three-fold time-series grid search, and scores the same 994 fund-months as Table 4. It first reproduces Table 4's published R² with the fixed settings, or stops. Outputs: diagnostics/tuned-forecast-metrics.csv and diagnostics/tuned-hyperparameters.csv (the settings chosen at each refit). No position, portfolio return, card or registry line is created. Table 6 is checked cell by cell by verify_submission.py.
+
 ## Final local reconstruction and interpretation corrections
 
 The final manuscript uses the official five-section structure and word limit. Trading-cost drag is not reported as turnover. Cross-window comparisons are descriptive; the same sizing rule does not establish a causal model effect. Regulatory readiness and runtime costs remain unassessed rather than asserted. The original reference entries and all numerical research outputs are unchanged.

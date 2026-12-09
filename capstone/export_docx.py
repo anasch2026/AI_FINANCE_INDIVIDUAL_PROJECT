@@ -86,6 +86,8 @@ def export_docx():
                 widths = [1.10, 1.75, 3.92]
             elif len(rows[0]) == 7:
                 widths = [1.85, 0.60, 0.65, 0.82, 0.95, 0.87, 1.03]
+            elif rows[0][:2] == ['Model', 'Setting']:   # Table 6: post-hoc nested tuning
+                widths = [1.60, 1.60, 1.00, 0.85, 0.80, 0.92]
             elif 'Exact replay' in rows[0]:   # Table 5: replay, drawdown, turnover, paired comparison
                 widths = [1.55, 0.62, 0.80, 0.90, 0.75, 0.80, 0.70, 0.65]
             elif rows[0][0] == 'Strategy':

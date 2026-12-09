@@ -21,7 +21,7 @@ Sources : instructions/AI_for_Finance_Capstone_Guidelines.pdf, sections 2 à 7 ;
 
 ## Limites à conserver
 
-Le drawdown maximal et le turnover, absents des rapports archivés, proviennent du rejeu in-sample (tableau 5 du manuscrit). La comparaison appariée avec la règle utilise la mesure du framework (lab.compare.difference) sur les fenêtres communes ; la règle, dont le commit 9a00fbb manque, est rejouée sous le lab actuel. Ces ajouts sont post-hoc et descriptifs. Les holdouts antérieurs déjà vus et les cartes retirées/non exécutées restent déclarés.
+Le drawdown maximal et le turnover, absents des rapports archivés, proviennent du rejeu in-sample (tableau 5 du manuscrit). La comparaison appariée avec la règle utilise la mesure du framework (lab.compare.difference) sur les fenêtres communes ; la règle, dont le commit 9a00fbb manque, est rejouée sous le lab actuel. Ces ajouts sont post-hoc et descriptifs. Une optimisation imbriquée des hyperparamètres des arbres (tableau 6, prévisions seulement, avant 2023) laisse le R² négatif. Les holdouts antérieurs déjà vus et les cartes retirées/non exécutées restent déclarés.
 
 ## Rendu visuel
 

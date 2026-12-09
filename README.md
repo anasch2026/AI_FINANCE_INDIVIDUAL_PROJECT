@@ -67,7 +67,13 @@ pip install -r alpha-lab/requirements.txt
 python -B capstone/replay_in_sample.py
 ```
 
-**Not performed:** re-estimating the forecast diagnostic or reopening any holdout. The original runner locks completed cards and opens each holdout once. Do not delete the registry, alter lock checks or rewrite Git history.
+**Post-hoc nested tuning (Table 6):** `capstone/tune_hyperparameters.py` re-estimates the Random Forest and Gradient Boosting forecasts with a three-fold time-series grid search inside every 60-month window, on the forecast diagnostic's pre-2023 data. It first reproduces Table 4's published R² with the fixed settings, or stops. It creates no position, portfolio return or registry line (about 10 minutes on four cores):
+
+```sh
+python -B capstone/tune_hyperparameters.py
+```
+
+**Not performed:** reopening any holdout. The original runner locks completed cards and opens each holdout once. Do not delete the registry, alter lock checks or rewrite Git history.
 
 `capstone/diagnostics/diagnostics.py` and the original lab remain research source, not part of the default build. Running them would be a new execution requiring separate authorisation. No script for re-downloading revised Yahoo prices is substituted for the frozen data vintage.
 
@@ -80,6 +86,7 @@ python -B capstone/replay_in_sample.py
 | Table 3 — costs, stability, DSR | Saved cells 12, 16, 18 and 20; `extract_costs.py` |
 | Table 4 — forecast evaluation | Frozen `forecast-metrics.csv` and `summary.json`; no metric re-estimation |
 | Table 5 — replay, drawdown, turnover, paired comparison | `replay_in_sample.py` → `replay-in-sample.csv`, `paired-comparison.csv` |
+| Table 6 — post-hoc nested hyperparameter tuning | `tune_hyperparameters.py` → `diagnostics/tuned-forecast-metrics.csv`, `diagnostics/tuned-hyperparameters.csv` |
 | Figures 1, 5 and 6 | Saved notebook outputs; `build_capstone.py` |
 | Figures 2, 3 and 4 | Saved diagnostic CSVs; `render_saved_figures.py` |
 | Short defence | `build_defence.py` |
