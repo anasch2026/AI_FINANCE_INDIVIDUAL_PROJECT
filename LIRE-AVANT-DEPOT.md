@@ -19,7 +19,7 @@ Cette copie est la version finale locale vérifiée, issue de la version Claude 
 5. Projet et reproduction : README.md, reproduce.py et les dossiers inclus.
 6. Preuves : CONFORMITE-CONSIGNES.md et capstone/verification-report.json.
 
-La reconstruction depuis les sorties archivées a été exécutée, y compris dans un dossier isolé. Les expériences n'ont pas été relancées. La reconstruction complète (`python -B reproduce.py`) a aussi été exécutée dans un environnement Python 3.14.6 neuf, sur un téléchargement anonyme du dépôt public : sans erreur, figures identiques au pixel près, texte du Word et des diapositives identique.
+La reconstruction depuis les sorties archivées a été exécutée, y compris dans un dossier isolé. Le 9 décembre 2026, avec l'autorisation d'Anas, les sept cartes ont été rejouées sur 2005–2022 (tableau 5 : reproduction exacte des six cartes du capstone, drawdown, turnover, comparaison appariée) et les arbres ont fait l'objet d'une optimisation imbriquée des hyperparamètres sur les prévisions avant 2023 (tableau 6). Aucun holdout n'a été rouvert et aucun verdict n'a changé. La reconstruction complète (`python -B reproduce.py`) a aussi été exécutée dans un environnement Python 3.14.6 neuf, sur un téléchargement anonyme du dépôt public : sans erreur, figures identiques au pixel près, texte du Word et des diapositives identique.
 
 La version finale est publiée sur la branche principale du dépôt : https://github.com/anasch2026/AI_FINANCE_INDIVIDUAL_PROJECT. Utiliser cette page et les livrables qu’elle contient pour la remise ; les anciennes archives de transfert ne sont pas les documents à rendre.
 

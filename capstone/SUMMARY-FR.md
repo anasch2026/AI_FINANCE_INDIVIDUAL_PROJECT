@@ -38,14 +38,14 @@ Alphas contre la détention passive à parts égales. Périodes effectives diff�
 
 **Vérifications réalisées.**
 
-- Résumé : 215 mots, maximum officiel 250.
-- Corps : 2306 mots ; 2410 en incluant les références. Les deux comptages respectent la limite de 2 000 à 3 000.
-- Quatre tableaux et six figures ; tous les tableaux numériques sont comparés aux sources archivées.
-- Présentation : quatre diapositives, 240 mots prononcés, soit environ 1.71 minute au débit supposé de 140 mots/minute. Une répétition chronométrée personnelle reste nécessaire.
-- 718 fichiers d'entrée contrôlés par empreinte ; 784 contrôles réussis.
+- Résumé : 247 mots, maximum officiel 250.
+- Corps : 2 740 mots ; 2 844 en incluant les références. Les deux comptages respectent la limite de 2 000 à 3 000.
+- Six tableaux et six figures ; tous les tableaux numériques sont comparés aux sources archivées.
+- Présentation : quatre diapositives, 249 mots prononcés, soit environ 1.78 minute au débit supposé de 140 mots/minute. Une répétition chronométrée personnelle reste nécessaire.
+- 718 fichiers d'entrée contrôlés par empreinte ; 807 contrôles réussis.
 - Reconstruction documentaire également réussie dans un dossier isolé, sans installation, avec le même environnement. Les CSV numériques et les six figures du manuscrit correspondent octet pour octet.
 
-**Reproductibilité : portée exacte.** Le framework complet, les tests, les dépendances, le registre et les snapshots originaux sont fournis. La commande python -B reproduce.py reconstruit les documents depuis les sorties archivées. Aucune réestimation des modèles ou nouvelle exécution financière n'est revendiquée. La comparaison appariée reste indisponible et aucun test maison ne la remplace.
+**Reproductibilité : portée exacte.** Le framework complet, les tests, les dépendances, le registre et les snapshots originaux sont fournis. La commande python -B reproduce.py reconstruit les documents depuis les sorties archivées. Avec l'autorisation d'Anas, replay_in_sample.py rejoue les sept cartes sur 2005–2022 : les six cartes du capstone reproduisent exactement le registre, et le tableau 5 ajoute drawdown, turnover et la comparaison appariée du framework face à la règle, rejouée sous le lab actuel faute du commit 9a00fbb. tune_hyperparameters.py optimise les arbres par validation croisée temporelle imbriquée (tableau 6) : le R² reste négatif. Aucun holdout rouvert, aucun verdict changé.
 
 **Conclusion.** Les stratégies ML initiales ne passent pas la validation. TM-017-10 a de meilleurs constats économiques et de robustesse sur sa fenêtre, mais échoue aux exigences de significativité et d'essais multiples. Les résultats sont négatifs pour les implémentations testées, avec les limites d'échantillon et d'exposition antérieure au holdout clairement conservées.
 

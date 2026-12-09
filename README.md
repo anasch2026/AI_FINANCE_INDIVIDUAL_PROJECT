@@ -14,7 +14,7 @@ Anas Chantah · Master in Finance, IE Business School · Type A application
 | Main defence — four slides, maximum two minutes | `capstone/presentation.pptx` |
 | Spoken text and slide notes | `capstone/defence-script.md` |
 | Fifteen-slide backup for questions | `capstone/presentation-backup.pptx` |
-| Twenty-four preparation questions | `capstone/defence-qa.md` |
+| Twenty-five preparation questions | `capstone/defence-qa.md` |
 | Numerical provenance | `capstone/results-notes.md` |
 | Compliance and integrity audit | `capstone/verification-report.json` |
 | Official requirements | `instructions/AI_for_Finance_Capstone_Guidelines.pdf` and `instructions/AI_for_Finance_Capstone_Rubric.pdf` |
@@ -75,7 +75,7 @@ python -B capstone/tune_hyperparameters.py
 
 **Not performed:** reopening any holdout. The original runner locks completed cards and opens each holdout once. Do not delete the registry, alter lock checks or rewrite Git history.
 
-`capstone/diagnostics/diagnostics.py` and the original lab remain research source, not part of the default build. Running them would be a new execution requiring separate authorisation. No script for re-downloading revised Yahoo prices is substituted for the frozen data vintage.
+Apart from the two authorised post-hoc scripts above, `capstone/diagnostics/diagnostics.py` and the lab's own run command remain research source, outside the default build. No script for re-downloading revised Yahoo prices is substituted for the frozen data vintage.
 
 ## Mapping reported evidence to code
 
@@ -97,4 +97,4 @@ The coefficient/importance plots use the published, rounded CSV display records.
 
 ## Attribution and individual accountability
 
-Alpha Factory is pre-existing work co-founded with Sami Andaloussi and used as the evaluation tool. Anas's graded contribution is the ML layer, diagnostics, follow-up hypotheses, experiments and analysis. The manuscript retains the Claude/OpenAI Codex disclosure. Original research inputs are unchanged; final changes concern interpretation, packaging and document reconstruction. Anas remains responsible for understanding and defending the submission.
+Alpha Factory is pre-existing work co-founded with Sami Andaloussi and used as the evaluation tool. Anas's graded contribution is the ML layer, diagnostics, follow-up hypotheses, experiments and analysis. The manuscript retains the Claude/OpenAI Codex disclosure. Original research inputs, cards, registry and verdicts are unchanged; final changes concern interpretation, packaging, document reconstruction and the authorised post-hoc in-sample replay and forecast-only tuning (Tables 5 and 6). Anas remains responsible for understanding and defending the submission.
