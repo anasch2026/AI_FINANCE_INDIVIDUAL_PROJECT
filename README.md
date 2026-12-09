@@ -8,6 +8,7 @@ Anas Chantah · Master in Finance, IE Business School · Type A application
 
 | Deliverable | File |
 |---|---|
+| Files to upload (PDF manuscript, presentation and its PDF copy) | `submission/` |
 | Final manuscript | `capstone/manuscript.docx` |
 | Manuscript source | `capstone/manuscript.md` |
 | Main defence — four slides, maximum two minutes | `capstone/presentation.pptx` |
@@ -22,11 +23,16 @@ The deadline is the official start time of Session 13, as stated in the official
 
 ## One-command saved-output reconstruction
 
-With the documented packages already available, run from this directory:
+In a new session, from the repository root (Python 3.14; about one minute including installation):
 
 ```sh
+python3.14 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements-docs.txt
 python -B reproduce.py
 ```
+
+This sequence was run from start to finish in a clean Python 3.14.6 environment on a fresh anonymous download of this repository: it completed without error, passed all automated checks, and rebuilt every manuscript figure pixel-identically and the Word and slide text identically. All market data needed are in the repository (`alpha-lab/data/`); nothing is downloaded.
 
 The command checks the input hashes, transcribes financial tables from the executed notebooks, redraws the manuscript figures from saved results and diagnostic CSVs, exports the Word, rebuilds both decks, and audits every numerical table against its sources. It performs **no download, installation, model fitting, forecasting, strategy execution, portfolio calculation or holdout reopening**.
 
@@ -34,9 +40,9 @@ The command checks the input hashes, transcribes financial tables from the execu
 
 ## Dependencies and portability
 
-The document workflow was exercised with the existing Python 3.14 environment. `requirements-docs.txt` pins the document/figure libraries actually used; `alpha-lab/requirements.txt` preserves the experiment dependencies unchanged. `requirements.txt` references both. On an independently authorised clean machine, an assessor can create an environment and install these pinned dependencies before running the command above. No installation was performed during this finalisation.
+The document workflow was exercised with the existing Python 3.14 environment. `requirements-docs.txt` pins the document/figure libraries actually used; `alpha-lab/requirements.txt` preserves the experiment dependencies unchanged. `requirements.txt` references both. These pinned document dependencies were installed into a new, empty Python 3.14.6 environment and the command above was run end to end on a fresh download (see the previous section).
 
-The builders use the active Python environment and repository-local `.build-cache/` paths. They no longer require the absolute path or `.venv` location from Anas's Mac. A second build is checked in an isolated directory with the same installed environment; that is a portability check, not proof of a clean installation on another machine.
+The builders use the active Python environment and repository-local `.build-cache/` paths. They no longer require the absolute path or `.venv` location from Anas's Mac. The clean-environment run covers the document reconstruction; it does not re-estimate the archived experiments.
 
 ## Research inputs now supplied
 

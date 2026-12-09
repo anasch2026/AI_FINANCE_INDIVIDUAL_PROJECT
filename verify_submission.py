@@ -83,6 +83,9 @@ def main():
     refs=text.split('## References\n',1)[1].split('\n## Annex',1)[0]
     check(len(abstract.split())<=250,'Abstract within 250 words')
     check(2000<=body_words<=3000,'Body within 2000–3000 words')
+    cover=text.split('## Abstract',1)[0]
+    check(f'Main text: {body_words:,} words' in cover,'Cover states the measured main-text word count')
+    check('AI for Finance, MiF AG-2' in cover and 'Type A' in cover and 'github.com/anasch2026/AI_FINANCE_INDIVIDUAL_PROJECT' in cover,'Cover gives class, project type and code link')
     check(body_words+len(refs.split())<=3000,'Within 3000 words also when references are counted')
     for heading in ['## Abstract','## 1 Introduction and Business Problem','## 2 Data and Methodology','## 3 Empirical Results','## 4 Conclusion and Implementation Risks']:
         check(heading in text,'Required section: '+heading)

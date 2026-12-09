@@ -61,7 +61,7 @@ def text(slide, value, x, y, w, h, size=22, fill=INK, bold=False, align=None):
     return box
 
 
-def slide(title, notes, source):
+def slide(title, notes, source, title_size=30):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     s.background.fill.solid()
     s.background.fill.fore_color.rgb = RGBColor(255, 255, 255)
@@ -69,7 +69,7 @@ def slide(title, notes, source):
     band.fill.solid()
     band.fill.fore_color.rgb = color(NAVY)
     band.line.fill.background()
-    text(s, title, 0.6, 0.4, 12.1, 0.9, size=30, fill=NAVY, bold=True)
+    text(s, title, 0.6, 0.4, 12.1, 0.9, size=title_size, fill=NAVY, bold=True)
     text(s, source, 0.6, 7.0, 11.4, 0.3, size=10, fill=GRAY)
     number = text(s, f"{len(prs.slides)} / 4", 12.0, 7.0, 0.7, 0.3, size=10, fill=GRAY)
     number.text_frame.paragraphs[0].alignment = PP_ALIGN.RIGHT
@@ -103,13 +103,14 @@ def picture(s, path, x, y, w):
 
 
 # Slide 1 — problem and answer.
-s = slide("Do ML trend signals survive strict validation?",
+s = slide("Do machine-learning trend signals survive strict validation?",
           f"A trend rule on seven ETFs beats equal-weight holding, Sharpe {rule['sharpe']} against "
           f"{rule['benchmark_sharpe']}, but it beats only {rule['placebo_beaten_pct']} percent of shifted-timing "
           "placebos, so its edge may be luck. I asked whether machine learning can make that monthly "
           "entry decision reliably better after costs. The short answer is no.",
-          "Sources: results.csv (TM-017-01 report). Prior work: Alpha Factory, co-founded with Sami Andaloussi. AI assistance disclosed in the manuscript.")
-text(s, "Anas Chantah | AI for Finance | IE Business School", 0.85, 1.25, 11.5, 0.35, size=16, fill=GRAY)
+          "Sources: results.csv (TM-017-01 report). Prior work: Alpha Factory, co-founded with Sami Andaloussi. AI assistance disclosed in the manuscript.",
+          title_size=26)
+text(s, "Anas Chantah  |  AI for Finance, MiF AG-2  |  IE Business School  |  Type A capstone", 0.85, 1.25, 11.5, 0.35, size=16, fill=GRAY)
 text(s, "Business problem", 0.85, 1.7, 11.5, 0.5, size=20, fill=BLUE, bold=True)
 text(s, f"Trend rule on 7 ETFs: Sharpe {rule['sharpe']} vs {rule['benchmark_sharpe']} passive, "
         f"alpha {rule['alpha_pct_pa']}%/yr\n…but only {rule['placebo_beaten_pct']}% of timing placebos beaten (90% needed)",

@@ -143,6 +143,8 @@ def export_docx():
         elif line.startswith("#"):
             level = len(line) - len(line.lstrip("#"))
             annex = annex or line.startswith('## Annex')
+            if line == '## Abstract':
+                doc.add_page_break()  # The cover (title, name, class, type, word count, code link) stands alone.
             doc.add_heading(line[level:].strip(), level=min(level - 1, 3))
         elif line.startswith("- "):
             doc.add_paragraph(line[2:], style="List Bullet")

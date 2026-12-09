@@ -1,5 +1,15 @@
 # Fichiers à utiliser pour la remise
 
+## Dépôt Blackboard (jeudi 10 décembre 2026, 11 h 59)
+
+- **Capstone Project: Manuscript and Code** : joindre `submission/Chantah_Anas_Capstone_Manuscript.pdf` et coller dans la zone de texte le lien https://github.com/anasch2026/AI_FINANCE_INDIVIDUAL_PROJECT.
+- **Capstone Project: Presentation** : joindre `submission/Chantah_Anas_Capstone_Presentation.pptx` et sa copie `submission/Chantah_Anas_Capstone_Presentation.pdf` dans la même soumission.
+- Une seule tentative par devoir : vérifier fichiers et lien avant « Submit ».
+
+La couverture du manuscrit donne le nom complet, le titre, le type (Type A), le cours et la classe (AI for Finance, MiF AG-2), le nombre de mots du texte principal et le lien du code. La première diapositive donne le nom, le titre et la classe. Les PDF intègrent leurs polices (Carlito, métriquement identique à Calibri).
+
+## Contenu du projet
+
 Cette copie est la version finale locale vérifiée, issue de la version Claude sauvegardée puis contrôlée contre les PDF officiels.
 
 1. Manuscrit : capstone/manuscript.docx.
@@ -9,7 +19,7 @@ Cette copie est la version finale locale vérifiée, issue de la version Claude 
 5. Projet et reproduction : README.md, reproduce.py et les dossiers inclus.
 6. Preuves : CONFORMITE-CONSIGNES.md et capstone/verification-report.json.
 
-La reconstruction depuis les sorties archivées a été exécutée, y compris dans un dossier isolé. Les expériences n'ont pas été relancées. Les dix pages du Word et les deux présentations ont aussi été rendues dans LibreOffice et inspectées lors de la dernière relecture.
+La reconstruction depuis les sorties archivées a été exécutée, y compris dans un dossier isolé. Les expériences n'ont pas été relancées. La reconstruction complète (`python -B reproduce.py`) a aussi été exécutée dans un environnement Python 3.14.6 neuf, sur un téléchargement anonyme du dépôt public : sans erreur, figures identiques au pixel près, texte du Word et des diapositives identique.
 
 La version finale est publiée sur la branche principale du dépôt : https://github.com/anasch2026/AI_FINANCE_INDIVIDUAL_PROJECT. Utiliser cette page et les livrables qu’elle contient pour la remise ; les anciennes archives de transfert ne sont pas les documents à rendre.
 

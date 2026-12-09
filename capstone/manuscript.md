@@ -2,7 +2,13 @@
 
 Anas Chantah — Master in Finance, IE Business School
 
-AI for Finance — Individual capstone (Type A: free application)
+Course and class: AI for Finance, MiF AG-2
+
+Project type: Type A, free application (individual capstone)
+
+Main text: 2,306 words, excluding the abstract, figures, tables, references and annexes
+
+Code: https://github.com/anasch2026/AI_FINANCE_INDIVIDUAL_PROJECT
 
 ## Abstract
 

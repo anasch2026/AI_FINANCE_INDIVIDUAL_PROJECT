@@ -2,7 +2,7 @@
 
 Four slides, about thirty seconds each: 240 spoken words, roughly 1.7 minutes at 140 words per minute. Backup slides for questions: presentation-backup.pptx.
 
-## Slide 1 — Do ML trend signals survive strict validation?
+## Slide 1 — Do machine-learning trend signals survive strict validation?
 
 A trend rule on seven ETFs beats equal-weight holding, Sharpe 0.50 against 0.41, but it beats only 81.70 percent of shifted-timing placebos, so its edge may be luck. I asked whether machine learning can make that monthly entry decision reliably better after costs. The short answer is no.
 
